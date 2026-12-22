@@ -1,0 +1,213 @@
+; V20-MBC  DOS 2.11  /  Tera Term 5
+; Run at A:\DOS> with local echo disabled. No companion file needed.
+testlink
+if result <> 2 goto disconnected
+timeout = 12
+mtimeout = 0
+txline = 'IF NOT EXIST RTCSETUP.BIN IF NOT EXIST RTC.COM DEBUG'
+call submit
+wait #10'-' '>'
+if result <> 1 goto nodebug
+txline = 'RCX'
+call submit
+wait #10':'
+if result <> 1 goto failed
+txline = '0144'
+call debugline
+txline = 'E 0100 0E 1F E4 02 A8 02 75 08 BA D0 01 B0 01 E9 8C 00'
+call debugline
+txline = 'E 0110 9C FA B0 84 E6 01 BB 3D 02 B9 07 00 E4 00 88 07'
+call debugline
+txline = 'E 0120 43 E2 F9 9D 80 3E 3D 02 3B 77 65 80 3E 3E 02 3B'
+call debugline
+txline = 'E 0130 77 5E 80 3E 3F 02 17 77 57 31 C9 8A 0E 42 02 80'
+call debugline
+txline = 'E 0140 F9 63 77 4C 81 C1 D0 07 8B 16 40 02 31 DB 88 F3'
+call debugline
+txline = 'E 0150 FE CB 80 FB 0B 77 39 8A 87 A6 01 80 FE 02 75 07'
+call debugline
+txline = 'E 0160 F6 C1 03 75 02 FE C0 08 D2 74 25 38 C2 77 21 B4'
+call debugline
+txline = 'E 0170 2B CD 21 08 C0 75 20 8B 0E 3E 02 8A 36 3D 02 30'
+call debugline
+txline = 'E 0180 D2 B4 2D CD 21 08 C0 75 0E BA B2 01 30 C0 EB 0C'
+call debugline
+txline = 'E 0190 BA F3 01 B0 02 EB 05 BA 1B 02 B0 03 50 B4 09 CD'
+call debugline
+txline = 'E 01A0 21 58 B4 4C CD 21 1F 1C 1F 1E 1F 1E 1F 1F 1E 1F'
+call debugline
+txline = 'E 01B0 1E 1F 52 54 43 3A 20 44 4F 53 20 64 61 74 65 20'
+call debugline
+txline = 'E 01C0 61 6E 64 20 74 69 6D 65 20 73 65 74 2E 0D 0A 24'
+call debugline
+txline = 'E 01D0 52 54 43 3A 20 44 53 33 32 33 31 20 6E 6F 74 20'
+call debugline
+txline = 'E 01E0 64 65 74 65 63 74 65 64 20 62 79 20 49 4F 53 2E'
+call debugline
+txline = 'E 01F0 0D 0A 24 52 54 43 3A 20 49 6E 76 61 6C 69 64 20'
+call debugline
+txline = 'E 0200 64 61 74 65 20 6F 72 20 74 69 6D 65 2E 20 43 68'
+call debugline
+txline = 'E 0210 65 63 6B 20 49 4F 53 2E 0D 0A 24 52 54 43 3A 20'
+call debugline
+txline = 'E 0220 44 4F 53 20 72 65 6A 65 63 74 65 64 20 64 61 74'
+call debugline
+txline = 'E 0230 65 20 6F 72 20 74 69 6D 65 2E 0D 0A 24 00 00 00'
+call debugline
+txline = 'E 0240 00 00 00 00'
+call debugline
+txline = 'D 0100 010F'
+call submit
+wait ':0100  0E 1F E4 02 A8 02 75 08-BA D0 01 B0 01 E9 8C 00'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0110 011F'
+call submit
+wait ':0110  9C FA B0 84 E6 01 BB 3D-02 B9 07 00 E4 00 88 07'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0120 012F'
+call submit
+wait ':0120  43 E2 F9 9D 80 3E 3D 02-3B 77 65 80 3E 3E 02 3B'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0130 013F'
+call submit
+wait ':0130  77 5E 80 3E 3F 02 17 77-57 31 C9 8A 0E 42 02 80'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0140 014F'
+call submit
+wait ':0140  F9 63 77 4C 81 C1 D0 07-8B 16 40 02 31 DB 88 F3'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0150 015F'
+call submit
+wait ':0150  FE CB 80 FB 0B 77 39 8A-87 A6 01 80 FE 02 75 07'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0160 016F'
+call submit
+wait ':0160  F6 C1 03 75 02 FE C0 08-D2 74 25 38 C2 77 21 B4'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0170 017F'
+call submit
+wait ':0170  2B CD 21 08 C0 75 20 8B-0E 3E 02 8A 36 3D 02 30'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0180 018F'
+call submit
+wait ':0180  D2 B4 2D CD 21 08 C0 75-0E BA B2 01 30 C0 EB 0C'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0190 019F'
+call submit
+wait ':0190  BA F3 01 B0 02 EB 05 BA-1B 02 B0 03 50 B4 09 CD'
+if result <> 1 goto failed
+call prompt
+txline = 'D 01A0 01AF'
+call submit
+wait ':01A0  21 58 B4 4C CD 21 1F 1C-1F 1E 1F 1E 1F 1F 1E 1F'
+if result <> 1 goto failed
+call prompt
+txline = 'D 01B0 01BF'
+call submit
+wait ':01B0  1E 1F 52 54 43 3A 20 44-4F 53 20 64 61 74 65 20'
+if result <> 1 goto failed
+call prompt
+txline = 'D 01C0 01CF'
+call submit
+wait ':01C0  61 6E 64 20 74 69 6D 65-20 73 65 74 2E 0D 0A 24'
+if result <> 1 goto failed
+call prompt
+txline = 'D 01D0 01DF'
+call submit
+wait ':01D0  52 54 43 3A 20 44 53 33-32 33 31 20 6E 6F 74 20'
+if result <> 1 goto failed
+call prompt
+txline = 'D 01E0 01EF'
+call submit
+wait ':01E0  64 65 74 65 63 74 65 64-20 62 79 20 49 4F 53 2E'
+if result <> 1 goto failed
+call prompt
+txline = 'D 01F0 01FF'
+call submit
+wait ':01F0  0D 0A 24 52 54 43 3A 20-49 6E 76 61 6C 69 64 20'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0200 020F'
+call submit
+wait ':0200  64 61 74 65 20 6F 72 20-74 69 6D 65 2E 20 43 68'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0210 021F'
+call submit
+wait ':0210  65 63 6B 20 49 4F 53 2E-0D 0A 24 52 54 43 3A 20'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0220 022F'
+call submit
+wait ':0220  44 4F 53 20 72 65 6A 65-63 74 65 64 20 64 61 74'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0230 023F'
+call submit
+wait ':0230  65 20 6F 72 20 74 69 6D-65 2E 0D 0A 24 00 00 00'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0240 0243'
+call submit
+wait ':0240  00 00 00 00'
+if result <> 1 goto failed
+call prompt
+txline = 'N RTCSETUP.BIN'
+call debugline
+txline = 'W'
+call submit
+wait 'Writing 0144 bytes'
+if result <> 1 goto failed
+call prompt
+txline = 'Q'
+call submit
+wait '>'
+if result <> 1 goto failed
+txline = 'REN RTCSETUP.BIN RTC.COM'
+call submit
+wait '>'
+if result <> 1 goto failed
+txline = 'DIR RTC.COM'
+call submit
+wait 'RTC      COM      324 '
+if result <> 1 goto failed
+wait '>'
+if result <> 1 goto failed
+messagebox 'RTC.COM installed (324 bytes). Run RTC to set DOS date and time.' 'V20-MBC'
+end
+
+:debugline
+call submit
+call prompt
+return
+:prompt
+; Error text can be part of a dump. Match the DEBUG diagnostic marker only.
+wait #10'-' '^ Error'
+if result <> 1 goto failed
+return
+:submit
+flushrecv
+send txline
+wait txline
+if result <> 1 goto failed
+send #13
+return
+:disconnected
+messagebox 'Run this macro from the connected Tera Term session.' 'V20-MBC'
+end
+:nodebug
+messagebox 'Check the DOS prompt, DEBUG in PATH and any existing RTCSETUP.BIN or RTC.COM.' 'V20-MBC'
+end
+:failed
+sprintf2 reason 'Stopped at command [%s].' txline
+messagebox reason 'V20-MBC'
+end

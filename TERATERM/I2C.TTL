@@ -1,0 +1,374 @@
+; V20-MBC  DOS 2.11  /  Tera Term 5
+; Run at A:\DOS> with local echo disabled. No companion file needed.
+testlink
+if result <> 2 goto disconnected
+timeout = 12
+mtimeout = 0
+txline = 'IF NOT EXIST I2CSETUP.BIN IF NOT EXIST LCDI2C.COM DEBUG'
+call submit
+wait #10'-' '>'
+if result <> 1 goto nodebug
+txline = 'RCX'
+call submit
+wait #10':'
+if result <> 1 goto failed
+txline = '02C0'
+call debugline
+txline = 'E 0100 0E 1F FC BE 81 00 E8 55 00 3C 35 75 0B 81 3C 31'
+call debugline
+txline = 'E 0110 32 75 55 83 C6 02 EB 1F 3C 31 75 4C 81 3C 30 32'
+call debugline
+txline = 'E 0120 75 46 80 7C 02 34 75 40 83 C6 03 C7 06 DF 02 31'
+call debugline
+txline = 'E 0130 30 C7 06 E1 02 32 34 E8 24 00 3C 0D 75 2A B4 30'
+call debugline
+txline = 'E 0140 CD 21 04 30 A2 ED 02 88 E0 D4 0A 05 30 30 86 E0'
+call debugline
+txline = 'E 0150 A3 EF 02 B0 83 E8 71 01 A8 01 75 13 EB 27 AC 3C'
+call debugline
+txline = 'E 0160 20 74 FB 3C 09 74 F7 C3 BA F6 02 B0 01 EB 0C BA'
+call debugline
+txline = 'E 0170 26 03 B0 02 EB 05 BA 50 03 B0 03 50 B4 09 CD 21'
+call debugline
+txline = 'E 0180 58 B4 4C CD 21 B0 FF E8 CF 00 B8 03 00 E8 2F 01'
+call debugline
+txline = 'E 0190 B8 07 03 E8 29 01 B0 81 E8 2E 01 24 03 3C 03 75'
+call debugline
+txline = 'E 01A0 D5 B0 4E E8 CB 00 73 14 E8 B8 00 B0 7E E8 C1 00'
+call debugline
+txline = 'E 01B0 73 0A E8 AE 00 BA 8B 03 B0 04 EB BF B0 08 E8 8F'
+call debugline
+txline = 'E 01C0 00 30 D2 E8 0B 01 E8 08 01 E8 05 01 B0 30 E8 6F'
+call debugline
+txline = 'E 01D0 00 E8 FD 00 B0 30 E8 67 00 E8 F5 00 B0 30 E8 5F'
+call debugline
+txline = 'E 01E0 00 E8 ED 00 B0 20 E8 57 00 E8 E5 00 B0 28 E8 42'
+call debugline
+txline = 'E 01F0 00 B0 08 E8 3D 00 B0 01 E8 38 00 E8 D3 00 B0 06'
+call debugline
+txline = 'E 0200 E8 30 00 B0 0C E8 2B 00 BE D6 02 B0 80 E8 12 00'
+call debugline
+txline = 'E 0210 B0 C0 E8 0D 00 B0 08 E8 36 00 E8 46 00 B8 00 4C'
+call debugline
+txline = 'E 0220 CD 21 30 D2 E8 0C 00 FE C2 B9 10 00 AC E8 03 00'
+call debugline
+txline = 'E 0230 E2 FA C3 50 E8 09 00 58 D0 E0 D0 E0 D0 E0 D0 E0'
+call debugline
+txline = 'E 0240 24 F0 0C 08 08 D0 E8 07 00 0C 04 E8 02 00 24 FB'
+call debugline
+txline = 'E 0250 E8 2A 00 73 03 E9 5A FF C3 50 88 C4 B0 05 E8 5E'
+call debugline
+txline = 'E 0260 00 58 C3 B0 FC E8 F1 FF B0 FE E8 EC FF B0 FF EB'
+call debugline
+txline = 'E 0270 E8 50 B0 FE E8 E2 FF B0 FC E8 DD FF 58 50 53 88'
+call debugline
+txline = 'E 0280 C7 B3 08 B0 FC D0 E7 14 00 E8 CD FF 0C 02 E8 C8'
+call debugline
+txline = 'E 0290 FF 24 FD E8 C3 FF FE CB 75 E9 B0 FD E8 BA FF B0'
+call debugline
+txline = 'E 02A0 FF E8 B5 FF B0 81 E8 20 00 88 C7 B0 FD E8 A9 FF'
+call debugline
+txline = 'E 02B0 80 E7 03 80 FF 02 74 03 F9 EB 01 F8 5B 58 C3 9C'
+call debugline
+txline = 'E 02C0 FA E6 01 88 E0 E6 00 9D C3 9C FA E6 01 E4 00 9D'
+call debugline
+txline = 'E 02D0 C3 31 C9 E2 FE C3 56 32 30 2D 4D 42 43 20 20 20'
+call debugline
+txline = 'E 02E0 35 31 32 20 4B 42 4D 53 2D 44 4F 53 20 30 2E 30'
+call debugline
+txline = 'E 02F0 30 20 20 20 20 20 55 73 65 20 4C 43 44 49 32 43'
+call debugline
+txline = 'E 0300 20 35 31 32 20 6F 72 20 4C 43 44 49 32 43 20 31'
+call debugline
+txline = 'E 0310 30 32 34 20 28 69 6E 73 74 61 6C 6C 65 64 20 4B'
+call debugline
+txline = 'E 0320 42 29 2E 0D 0A 24 53 50 50 20 61 63 74 69 76 65'
+call debugline
+txline = 'E 0330 2E 20 52 65 6C 65 61 73 65 20 70 72 69 6E 74 65'
+call debugline
+txline = 'E 0340 72 20 70 6F 72 74 20 66 69 72 73 74 2E 0D 0A 24'
+call debugline
+txline = 'E 0350 43 68 65 63 6B 20 55 31 30 20 61 6E 64 20 4A 37'
+call debugline
+txline = 'E 0360 2E 20 53 44 41 20 61 6E 64 20 53 43 4C 20 6D 75'
+call debugline
+txline = 'E 0370 73 74 20 62 6F 74 68 20 62 65 20 68 69 67 68 20'
+call debugline
+txline = 'E 0380 61 74 20 69 64 6C 65 2E 0D 0A 24 4C 43 44 20 49'
+call debugline
+txline = 'E 0390 32 43 20 65 72 72 6F 72 2E 20 43 68 65 63 6B 20'
+call debugline
+txline = 'E 03A0 4A 37 20 77 69 72 69 6E 67 2C 20 32 37 68 2F 33'
+call debugline
+txline = 'E 03B0 46 68 20 61 6E 64 20 70 6F 77 65 72 2E 0D 0A 24'
+call debugline
+txline = 'D 0100 010F'
+call submit
+wait ':0100  0E 1F FC BE 81 00 E8 55-00 3C 35 75 0B 81 3C 31'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0110 011F'
+call submit
+wait ':0110  32 75 55 83 C6 02 EB 1F-3C 31 75 4C 81 3C 30 32'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0120 012F'
+call submit
+wait ':0120  75 46 80 7C 02 34 75 40-83 C6 03 C7 06 DF 02 31'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0130 013F'
+call submit
+wait ':0130  30 C7 06 E1 02 32 34 E8-24 00 3C 0D 75 2A B4 30'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0140 014F'
+call submit
+wait ':0140  CD 21 04 30 A2 ED 02 88-E0 D4 0A 05 30 30 86 E0'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0150 015F'
+call submit
+wait ':0150  A3 EF 02 B0 83 E8 71 01-A8 01 75 13 EB 27 AC 3C'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0160 016F'
+call submit
+wait ':0160  20 74 FB 3C 09 74 F7 C3-BA F6 02 B0 01 EB 0C BA'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0170 017F'
+call submit
+wait ':0170  26 03 B0 02 EB 05 BA 50-03 B0 03 50 B4 09 CD 21'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0180 018F'
+call submit
+wait ':0180  58 B4 4C CD 21 B0 FF E8-CF 00 B8 03 00 E8 2F 01'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0190 019F'
+call submit
+wait ':0190  B8 07 03 E8 29 01 B0 81-E8 2E 01 24 03 3C 03 75'
+if result <> 1 goto failed
+call prompt
+txline = 'D 01A0 01AF'
+call submit
+wait ':01A0  D5 B0 4E E8 CB 00 73 14-E8 B8 00 B0 7E E8 C1 00'
+if result <> 1 goto failed
+call prompt
+txline = 'D 01B0 01BF'
+call submit
+wait ':01B0  73 0A E8 AE 00 BA 8B 03-B0 04 EB BF B0 08 E8 8F'
+if result <> 1 goto failed
+call prompt
+txline = 'D 01C0 01CF'
+call submit
+wait ':01C0  00 30 D2 E8 0B 01 E8 08-01 E8 05 01 B0 30 E8 6F'
+if result <> 1 goto failed
+call prompt
+txline = 'D 01D0 01DF'
+call submit
+wait ':01D0  00 E8 FD 00 B0 30 E8 67-00 E8 F5 00 B0 30 E8 5F'
+if result <> 1 goto failed
+call prompt
+txline = 'D 01E0 01EF'
+call submit
+wait ':01E0  00 E8 ED 00 B0 20 E8 57-00 E8 E5 00 B0 28 E8 42'
+if result <> 1 goto failed
+call prompt
+txline = 'D 01F0 01FF'
+call submit
+wait ':01F0  00 B0 08 E8 3D 00 B0 01-E8 38 00 E8 D3 00 B0 06'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0200 020F'
+call submit
+wait ':0200  E8 30 00 B0 0C E8 2B 00-BE D6 02 B0 80 E8 12 00'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0210 021F'
+call submit
+wait ':0210  B0 C0 E8 0D 00 B0 08 E8-36 00 E8 46 00 B8 00 4C'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0220 022F'
+call submit
+wait ':0220  CD 21 30 D2 E8 0C 00 FE-C2 B9 10 00 AC E8 03 00'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0230 023F'
+call submit
+wait ':0230  E2 FA C3 50 E8 09 00 58-D0 E0 D0 E0 D0 E0 D0 E0'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0240 024F'
+call submit
+wait ':0240  24 F0 0C 08 08 D0 E8 07-00 0C 04 E8 02 00 24 FB'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0250 025F'
+call submit
+wait ':0250  E8 2A 00 73 03 E9 5A FF-C3 50 88 C4 B0 05 E8 5E'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0260 026F'
+call submit
+wait ':0260  00 58 C3 B0 FC E8 F1 FF-B0 FE E8 EC FF B0 FF EB'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0270 027F'
+call submit
+wait ':0270  E8 50 B0 FE E8 E2 FF B0-FC E8 DD FF 58 50 53 88'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0280 028F'
+call submit
+wait ':0280  C7 B3 08 B0 FC D0 E7 14-00 E8 CD FF 0C 02 E8 C8'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0290 029F'
+call submit
+wait ':0290  FF 24 FD E8 C3 FF FE CB-75 E9 B0 FD E8 BA FF B0'
+if result <> 1 goto failed
+call prompt
+txline = 'D 02A0 02AF'
+call submit
+wait ':02A0  FF E8 B5 FF B0 81 E8 20-00 88 C7 B0 FD E8 A9 FF'
+if result <> 1 goto failed
+call prompt
+txline = 'D 02B0 02BF'
+call submit
+wait ':02B0  80 E7 03 80 FF 02 74 03-F9 EB 01 F8 5B 58 C3 9C'
+if result <> 1 goto failed
+call prompt
+txline = 'D 02C0 02CF'
+call submit
+wait ':02C0  FA E6 01 88 E0 E6 00 9D-C3 9C FA E6 01 E4 00 9D'
+if result <> 1 goto failed
+call prompt
+txline = 'D 02D0 02DF'
+call submit
+wait ':02D0  C3 31 C9 E2 FE C3 56 32-30 2D 4D 42 43 20 20 20'
+if result <> 1 goto failed
+call prompt
+txline = 'D 02E0 02EF'
+call submit
+wait ':02E0  35 31 32 20 4B 42 4D 53-2D 44 4F 53 20 30 2E 30'
+if result <> 1 goto failed
+call prompt
+txline = 'D 02F0 02FF'
+call submit
+wait ':02F0  30 20 20 20 20 20 55 73-65 20 4C 43 44 49 32 43'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0300 030F'
+call submit
+wait ':0300  20 35 31 32 20 6F 72 20-4C 43 44 49 32 43 20 31'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0310 031F'
+call submit
+wait ':0310  30 32 34 20 28 69 6E 73-74 61 6C 6C 65 64 20 4B'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0320 032F'
+call submit
+wait ':0320  42 29 2E 0D 0A 24 53 50-50 20 61 63 74 69 76 65'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0330 033F'
+call submit
+wait ':0330  2E 20 52 65 6C 65 61 73-65 20 70 72 69 6E 74 65'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0340 034F'
+call submit
+wait ':0340  72 20 70 6F 72 74 20 66-69 72 73 74 2E 0D 0A 24'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0350 035F'
+call submit
+wait ':0350  43 68 65 63 6B 20 55 31-30 20 61 6E 64 20 4A 37'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0360 036F'
+call submit
+wait ':0360  2E 20 53 44 41 20 61 6E-64 20 53 43 4C 20 6D 75'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0370 037F'
+call submit
+wait ':0370  73 74 20 62 6F 74 68 20-62 65 20 68 69 67 68 20'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0380 038F'
+call submit
+wait ':0380  61 74 20 69 64 6C 65 2E-0D 0A 24 4C 43 44 20 49'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0390 039F'
+call submit
+wait ':0390  32 43 20 65 72 72 6F 72-2E 20 43 68 65 63 6B 20'
+if result <> 1 goto failed
+call prompt
+txline = 'D 03A0 03AF'
+call submit
+wait ':03A0  4A 37 20 77 69 72 69 6E-67 2C 20 32 37 68 2F 33'
+if result <> 1 goto failed
+call prompt
+txline = 'D 03B0 03BF'
+call submit
+wait ':03B0  46 68 20 61 6E 64 20 70-6F 77 65 72 2E 0D 0A 24'
+if result <> 1 goto failed
+call prompt
+txline = 'N I2CSETUP.BIN'
+call debugline
+txline = 'W'
+call submit
+wait 'Writing 02C0 bytes'
+if result <> 1 goto failed
+call prompt
+txline = 'Q'
+call submit
+wait '>'
+if result <> 1 goto failed
+txline = 'REN I2CSETUP.BIN LCDI2C.COM'
+call submit
+wait '>'
+if result <> 1 goto failed
+txline = 'DIR LCDI2C.COM'
+call submit
+wait 'LCDI2C   COM      704 '
+if result <> 1 goto failed
+wait '>'
+if result <> 1 goto failed
+messagebox 'LCDI2C.COM installed (704 bytes). Type LCDI2C for help.' 'V20-MBC'
+end
+
+:debugline
+call submit
+call prompt
+return
+:prompt
+; Error text can be part of a dump. Match the DEBUG diagnostic marker only.
+wait #10'-' '^ Error'
+if result <> 1 goto failed
+return
+:submit
+flushrecv
+send txline
+wait txline
+if result <> 1 goto failed
+send #13
+return
+:disconnected
+messagebox 'Run this macro from the connected Tera Term session.' 'V20-MBC'
+end
+:nodebug
+messagebox 'Check the DOS prompt, DEBUG in PATH and any existing I2CSETUP.BIN or LCDI2C.COM.' 'V20-MBC'
+end
+:failed
+sprintf2 reason 'Stopped at command [%s].' txline
+messagebox reason 'V20-MBC'
+end
