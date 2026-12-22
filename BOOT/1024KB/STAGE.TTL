@@ -1,0 +1,101 @@
+; V20-MBC  DOS 2.11  /  Tera Term 5
+; Run at A:\> with local echo disabled. No companion file needed.
+testlink
+if result <> 2 goto disconnected
+timeout = 12
+mtimeout = 0
+txline = 'IF NOT EXIST BOOTSET.BIN IF NOT EXIST NEWBOOT.BAT DEBUG'
+call submit
+wait #10'-' '>'
+if result <> 1 goto nodebug
+txline = 'RCX'
+call submit
+wait #10':'
+if result <> 1 goto failed
+txline = '0043'
+call debugline
+txline = 'E 0100 50 41 54 48 20 41 3A 5C 44 4F 53 0D 0A 50 52 4F'
+call debugline
+txline = 'E 0110 4D 50 54 20 24 70 24 67 0D 0A 43 44 20 5C 44 4F'
+call debugline
+txline = 'E 0120 53 0D 0A 52 54 43 2E 43 4F 4D 0D 0A 4C 43 44 49'
+call debugline
+txline = 'E 0130 32 43 2E 43 4F 4D 20 31 30 32 34 0D 0A 43 44 20'
+call debugline
+txline = 'E 0140 5C 0D 0A'
+call debugline
+txline = 'D 0100 010F'
+call submit
+wait ':0100  50 41 54 48 20 41 3A 5C-44 4F 53 0D 0A 50 52 4F'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0110 011F'
+call submit
+wait ':0110  4D 50 54 20 24 70 24 67-0D 0A 43 44 20 5C 44 4F'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0120 012F'
+call submit
+wait ':0120  53 0D 0A 52 54 43 2E 43-4F 4D 0D 0A 4C 43 44 49'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0130 013F'
+call submit
+wait ':0130  32 43 2E 43 4F 4D 20 31-30 32 34 0D 0A 43 44 20'
+if result <> 1 goto failed
+call prompt
+txline = 'D 0140 0142'
+call submit
+wait ':0140  5C 0D 0A'
+if result <> 1 goto failed
+call prompt
+txline = 'N BOOTSET.BIN'
+call debugline
+txline = 'W'
+call submit
+wait 'Writing 0043 bytes'
+if result <> 1 goto failed
+call prompt
+txline = 'Q'
+call submit
+wait '>'
+if result <> 1 goto failed
+txline = 'REN BOOTSET.BIN NEWBOOT.BAT'
+call submit
+wait '>'
+if result <> 1 goto failed
+txline = 'DIR NEWBOOT.BAT'
+call submit
+wait 'NEWBOOT  BAT       67 '
+if result <> 1 goto failed
+wait '>'
+if result <> 1 goto failed
+messagebox 'NEWBOOT.BAT ready for 1024 KB. Check TYPE NEWBOOT.BAT. AUTOEXEC.BAT is unchanged.' 'V20-MBC'
+end
+
+:debugline
+call submit
+call prompt
+return
+:prompt
+; Error text can be part of a dump. Match the DEBUG diagnostic marker only.
+wait #10'-' '^ Error'
+if result <> 1 goto failed
+return
+:submit
+flushrecv
+send txline
+wait txline
+if result <> 1 goto failed
+send #13
+return
+:disconnected
+messagebox 'Run this macro from the connected Tera Term session.' 'V20-MBC'
+end
+:nodebug
+messagebox 'Check the DOS prompt, DEBUG in PATH and any existing BOOTSET.BIN or NEWBOOT.BAT.' 'V20-MBC'
+end
+:failed
+sprintf2 reason 'Stopped at command [%s].' txline
+messagebox reason 'V20-MBC'
+end
